@@ -8,7 +8,7 @@ function calculate(t,r,f,alt,rules){
  for(let j=1;j<r;j++){let next=new Map(),k=r-j-1,q=rules[j-1];for(const v of states.values()){
  let left=t-v.s,lo=k===0?left:1,hi=left-k;
  if(q.mode!=='auto'){let n=q.mode==='fixed'?q.value:v.p+q.value;lo=Math.max(lo,n);hi=Math.min(hi,n);}
- for(let n=lo;n<=hi;n++){if(n<1)continue;let d=v.p-n;let cost=(n-t/r)**2+(reverse?(d-1)**2+ (d<0?1000000:0):0)+(balanced?4*d*d:0)+(alt&&n%2===v.p%2?10000000:0);put(next,v.s+n,n,v.c+cost,[...v.a,n]);}
+ for(let n=lo;n<=hi;n++){if(n<1)continue;let d=v.p-n;let cost=(n-t/r)**2+(reverse?20*(d-1)**2+(d<=0?1000000:0):0)+(balanced?4*d*d:0)+(alt&&n%2===v.p%2?10000000:0);put(next,v.s+n,n,v.c+cost,[...v.a,n]);}
  }states=next;if(!states.size)return null;}
  let best=null;for(const v of states.values())if(v.s===t&&(!best||v.c<best.c))best=v;
  return best?{a:best.a,rev:best.a.slice(1).every((n,i)=>n<=best.a[i]),alt:best.a.slice(1).every((n,i)=>n%2!==best.a[i]%2)}:null;
